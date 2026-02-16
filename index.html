@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VANTAGE ESTHETIQUE | Private Cosmetic Dentistry</title>
+    <meta name="description" content="Exclusive, appointment-only cosmetic dentistry for the discerning individual. Precision veneers, implants, and smile design.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#0a0a0a',
+                            charcoal: '#121212',
+                            gold: '#C6A75E',
+                            goldLight: '#E5D196',
+                            cream: '#F5F5F0',
+                            gray: '#2A2A2A'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-gold': 'linear-gradient(to right, #C6A75E, #E5D196, #C6A75E)',
+                    },
+                    letterSpacing: {
+                        widest: '.25em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Animations -->
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #F5F5F0;
+            overflow-x: hidden;
+        }
+        
+        .gold-text-gradient {
+            background: linear-gradient(to right, #C6A75E, #F3E5AB, #C6A75E);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-hover-scale {
+            transition: transform 0.7s ease;
+        }
+        
+        .image-container:hover .image-hover-scale {
+            transform: scale(1.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A2A; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C6A75E; 
+        }
+        
+        .input-premium {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #333;
+            color: #F5F5F0;
+            padding: 1rem 0;
+            width: 100%;
+            transition: border-color 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+        }
+        
+        .input-premium:focus {
+            outline: none;
+            border-bottom: 1px solid #C6A75E;
+        }
+        
+        .input-premium::placeholder {
+            color: #555;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+    </style>
+
+    <!-- Schema.org Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "name": "VANTAGE ESTHETIQUE",
+      "image": "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?q=80&w=1000&auto=format&fit=crop",
+      "telephone": "+1234567890",
+      "priceRange": "$$$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "101 Luxury Lane, Penthouse Suite",
+        "addressLocality": "Beverly Hills",
+        "addressRegion": "CA",
+        "postalCode": "90210",
+        "addressCountry": "US"
+      }
+    }
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12 flex justify-between items-center mix-blend-difference text-luxury-cream">
+        <div class="text-2xl lg:text-3xl font-serif tracking-widest uppercase">
+            Vantage<span class="text-luxury-gold">.</span>
+        </div>
+        <div class="hidden md:flex space-x-12 font-sans text-xs tracking-widest uppercase opacity-80">
+            <a href="#philosophy" class="hover:text-luxury-gold transition-colors">Philosophy</a>
+            <a href="#expertise" class="hover:text-luxury-gold transition-colors">Expertise</a>
+            <a href="#gallery" class="hover:text-luxury-gold transition-colors">Results</a>
+            <a href="#contact" class="hover:text-luxury-gold transition-colors">Contact</a>
+        </div>
+        <button onclick="document.getElementById('contact').scrollIntoView()" class="hidden md:block border border-luxury-cream/30 hover:border-luxury-gold hover:text-luxury-gold px-8 py-3 text-xs uppercase tracking-widest transition-all duration-300">
+            Inquire
+        </button>
+        <!-- Mobile Menu Icon -->
+        <button class="md:hidden text-luxury-gold">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1620733723572-11c52f7c2d82?q=80&w=2070&auto=format&fit=crop" alt="Luxury Texture" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/30 via-[#0a0a0a]/50 to-[#0a0a0a]"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <p class="fade-up font-sans text-luxury-gold text-xs lg:text-sm tracking-[0.4em] uppercase mb-6">
+                By Appointment Only
+            </p>
+            <h1 class="fade-up font-serif text-5xl md:text-7xl lg:text-8xl leading-tight mb-8 text-luxury-cream">
+                The Art of the <br />
+                <span class="gold-text-gradient italic">Invisible.</span>
+            </h1>
+            <p class="fade-up font-sans text-gray-400 text-sm md:text-base leading-relaxed max-w-lg mx-auto mb-12 font-light">
+                World-class cosmetic dentistry situated at the intersection of precision medicine and high-fashion aesthetics.
+            </p>
+            <div class="fade-up">
+                <a href="#contact" class="group relative inline-flex items-center justify-start overflow-hidden px-10 py-4 bg-transparent border border-luxury-gold transition-all duration-300 hover:bg-luxury-gold/10">
+                    <span class="w-0 h-0 rounded bg-luxury-gold absolute top-0 left-0 ease-out duration-500 transition-all group-hover:w-full group-hover:h-full group-hover:opacity-10"></span>
+                    <span class="relative w-full text-left text-luxury-gold transition-colors duration-300 ease-in-out group-hover:text-white font-sans text-xs tracking-widest uppercase">
+                        Request Private Consultation
+                    </span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
+            <i class="fa-solid fa-chevron-down text-luxury-gold text-xs"></i>
+        </div>
+    </header>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-24 lg:py-32 px-6 lg:px-24 bg-luxury-charcoal relative">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center lg:items-start gap-16 lg:gap-24">
+            <div class="lg:w-1/2 fade-up">
+                <div class="h-[600px] w-full relative image-container overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1600609842388-3e5d3c945172?q=80&w=1974&auto=format&fit=crop" alt="Minimalist Interior" class="w-full h-full object-cover image-hover-scale grayscale hover:grayscale-0 transition-all duration-700">
+                    <div class="absolute bottom-6 left-6 bg-luxury-black/80 backdrop-blur-sm p-4 border-l-2 border-luxury-gold">
+                        <p class="text-luxury-cream font-serif italic text-lg">"Perfection is not an act, but a habit."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lg:w-1/2 flex flex-col justify-center h-full pt-10 fade-up">
+                <div class="w-12 h-0.5 bg-luxury-gold mb-8"></div>
+                <h2 class="font-serif text-4xl lg:text-5xl text-luxury-cream mb-8 leading-snug">
+                    We do not just fix teeth.<br>
+                    <span class="text-gray-500 italic">We curate identity.</span>
+                </h2>
+                <p class="font-sans text-gray-400 font-light leading-loose mb-8">
+                    At Vantage Esthetique, we reject the industrial approach to dentistry. We view every smile as a bespoke commission, utilizing Swiss-made ceramics and digital architectural planning to create results that are indistinguishable from nature.
+                </p>
+                <p class="font-sans text-gray-400 font-light leading-loose mb-10">
+                    Our studio is designed for privacy, serving a limited clientele who demand international standards of care without compromise.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-8 border-t border-luxury-gray pt-8">
+                    <div>
+                        <h4 class="font-serif text-2xl text-luxury-gold mb-2">15+</h4>
+                        <p class="font-sans text-xs uppercase tracking-widest text-gray-500">Years of Precision</p>
+                    </div>
+                    <div>
+                        <h4 class="font-serif text-2xl text-luxury-gold mb-2">Global</h4>
+                        <p class="font-sans text-xs uppercase tracking-widest text-gray-500">Accreditation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Credentials Minimal -->
+    <section id="expertise" class="py-24 bg-luxury-black">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-20 fade-up">
+                <h3 class="font-serif text-3xl lg:text-4xl text-luxury-cream mb-4">The Collection</h3>
+                <p class="font-sans text-xs tracking-widest text-luxury-gold uppercase">Signature Treatments</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-luxury-gray">
+                <!-- Item 1 -->
+                <div class="group border-b md:border-b-0 md:border-r border-luxury-gray p-12 hover:bg-luxury-gray/10 transition-all duration-500 fade-up">
+                    <i class="fa-thin fa-gem text-3xl text-luxury-gold mb-6 font-light"></i>
+                    <h4 class="font-serif text-xl text-luxury-cream mb-4">Porcelain Veneers</h4>
+                    <p class="font-sans text-sm text-gray-500 font-light leading-relaxed">
+                        Hand-layered Swiss ceramics designed to mimic the translucency and texture of natural enamel.
+                    </p>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="group border-b md:border-b-0 md:border-r border-luxury-gray p-12 hover:bg-luxury-gray/10 transition-all duration-500 fade-up" style="transition-delay: 100ms;">
+                    <i class="fa-thin fa-fingerprint text-3xl text-luxury-gold mb-6 font-light"></i>
+                    <h4 class="font-serif text-xl text-luxury-cream mb-4">Full Mouth Implants</h4>
+                    <p class="font-sans text-sm text-gray-500 font-light leading-relaxed">
+                        Architectural reconstruction of the jaw and bite using guided surgery for minimal downtime.
+                    </p>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="group p-12 hover:bg-luxury-gray/10 transition-all duration-500 fade-up" style="transition-delay: 200ms;">
+                    <i class="fa-thin fa-wand-magic-sparkles text-3xl text-luxury-gold mb-6 font-light"></i>
+                    <h4 class="font-serif text-xl text-luxury-cream mb-4">Invisalign Black</h4>
+                    <p class="font-sans text-sm text-gray-500 font-light leading-relaxed">
+                        Discrete alignment therapy monitored remotely for the frequent international traveler.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 px-4 lg:px-12 bg-luxury-charcoal">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16 fade-up">
+                <div>
+                    <h3 class="font-serif text-3xl lg:text-4xl text-luxury-cream">Case Studies</h3>
+                </div>
+                <div class="hidden md:block">
+                    <span class="font-sans text-xs tracking-widest text-gray-500 uppercase">View Full Portfolio <i class="fa-solid fa-arrow-right ml-2 text-luxury-gold"></i></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Image 1 -->
+                <div class="image-container overflow-hidden h-[500px] fade-up relative group">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop" alt="Smile Makeover 1" class="w-full h-full object-cover image-hover-scale brightness-75 group-hover:brightness-100 transition-all">
+                    <div class="absolute bottom-8 left-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p class="text-luxury-gold font-sans text-xs tracking-widest uppercase mb-1">Reconstruction</p>
+                        <p class="text-luxury-cream font-serif text-2xl">The Executive Lift</p>
+                    </div>
+                </div>
+
+                <!-- Image 2 -->
+                <div class="image-container overflow-hidden h-[500px] fade-up relative group mt-0 md:mt-16">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&w=1964&auto=format&fit=crop" alt="Smile Makeover 2" class="w-full h-full object-cover image-hover-scale brightness-75 group-hover:brightness-100 transition-all">
+                    <div class="absolute bottom-8 left-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p class="text-luxury-gold font-sans text-xs tracking-widest uppercase mb-1">Veneers</p>
+                        <p class="text-luxury-cream font-serif text-2xl">Natural Asymmetry</p>
+                    </div>
+                </div>
+                
+                 <!-- Image 3 -->
+                 <div class="image-container overflow-hidden h-[500px] fade-up relative group">
+                    <img src="https://images.unsplash.com/photo-1618721405821-80ebc4b63d26?q=80&w=1964&auto=format&fit=crop" alt="Smile Makeover 3" class="w-full h-full object-cover image-hover-scale brightness-75 group-hover:brightness-100 transition-all">
+                    <div class="absolute bottom-8 left-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p class="text-luxury-gold font-sans text-xs tracking-widest uppercase mb-1">Whitening</p>
+                        <p class="text-luxury-cream font-serif text-2xl">Luminous Finish</p>
+                    </div>
+                </div>
+
+                 <!-- Image 4 -->
+                 <div class="image-container overflow-hidden h-[500px] fade-up relative group mt-0 md:mt-16">
+                    <img src="https://images.unsplash.com/photo-1605493666690-b184852e008c?q=80&w=1964&auto=format&fit=crop" alt="Smile Makeover 4" class="w-full h-full object-cover image-hover-scale brightness-75 group-hover:brightness-100 transition-all">
+                    <div class="absolute bottom-8 left-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <p class="text-luxury-gold font-sans text-xs tracking-widest uppercase mb-1">Implants</p>
+                        <p class="text-luxury-cream font-serif text-2xl">Complete Restoration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-32 bg-luxury-black text-center px-6">
+        <div class="max-w-3xl mx-auto fade-up">
+            <div class="text-luxury-gold mb-6 text-xl">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h2 class="font-serif text-2xl md:text-4xl text-luxury-cream leading-relaxed italic mb-10">
+                "The experience is closer to a 5-star concierge service than a clinic. The results are, simply put, undetectable."
+            </h2>
+            <div class="font-sans text-xs tracking-widest uppercase text-gray-500">
+                — Eleanor V., International Model
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Booking Section -->
+    <section id="contact" class="py-24 bg-luxury-charcoal relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-luxury-gold/30 to-transparent"></div>
+        
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+                
+                <!-- Contact Info -->
+                <div class="fade-up">
+                    <h3 class="font-serif text-4xl text-luxury-cream mb-2">Inquire</h3>
+                    <p class="font-sans text-sm text-gray-500 mb-12">Private consultations by appointment only.</p>
+                    
+                    <div class="space-y-8 font-sans text-sm font-light text-gray-300">
+                        <div class="flex items-start">
+                            <span class="text-luxury-gold w-8 pt-1"><i class="fa-light fa-location-dot"></i></span>
+                            <div>
+                                <p class="uppercase tracking-widest text-xs text-gray-500 mb-1">Studio</p>
+                                <p>101 Luxury Lane, Penthouse Suite<br>Beverly Hills, CA 90210</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-luxury-gold w-8 pt-1"><i class="fa-light fa-phone"></i></span>
+                            <div>
+                                <p class="uppercase tracking-widest text-xs text-gray-500 mb-1">Concierge</p>
+                                <p>+1 234 567 8900</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-luxury-gold w-8 pt-1"><i class="fa-light fa-envelope"></i></span>
+                            <div>
+                                <p class="uppercase tracking-widest text-xs text-gray-500 mb-1">Email</p>
+                                <p>private@vantage-esthetique.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="fade-up">
+                    <form onsubmit="event.preventDefault(); alert('Request sent to concierge.');" class="space-y-8">
+                        <div>
+                            <input type="text" placeholder="Full Name" class="input-premium" required>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <input type="tel" placeholder="Phone Number" class="input-premium" required>
+                            <input type="email" placeholder="Email Address" class="input-premium" required>
+                        </div>
+                        <div>
+                            <select class="input-premium text-gray-500">
+                                <option value="" disabled selected>Interest</option>
+                                <option value="veneers" class="bg-luxury-charcoal">Porcelain Veneers</option>
+                                <option value="implants" class="bg-luxury-charcoal">Implants</option>
+                                <option value="full" class="bg-luxury-charcoal">Full Mouth Reconstruction</option>
+                                <option value="whitening" class="bg-luxury-charcoal">Esthetic Whitening</option>
+                            </select>
+                        </div>
+                        <div class="pt-6">
+                            <button type="submit" class="w-full bg-luxury-gold/90 hover:bg-luxury-gold text-luxury-black font-sans uppercase text-xs tracking-widest py-4 transition-all duration-300 font-semibold">
+                                Request Access
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-[#050505] border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <span class="font-serif text-xl text-gray-600">VANTAGE.</span>
+            </div>
+            <div class="flex space-x-8 mb-6 md:mb-0">
+                <a href="#" class="text-gray-600 hover:text-luxury-gold transition-colors text-lg"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-gray-600 hover:text-luxury-gold transition-colors text-lg"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+            <div class="font-sans text-[10px] text-gray-700 uppercase tracking-widest">
+                © 2024 Vantage Esthetique. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-luxury-black/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                navbar.classList.remove('py-6', 'mix-blend-difference');
+            } else {
+                navbar.classList.remove('bg-luxury-black/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                navbar.classList.add('py-6', 'mix-blend-difference');
+            }
+        });
+
+        // Intersection Observer for Fade-Up Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
